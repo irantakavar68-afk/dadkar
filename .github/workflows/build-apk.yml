@@ -74,6 +74,9 @@ jobs:
           EOF
           if [[ ! -d android ]]; then npx --no-install cap add android; fi
           npx --no-install cap sync android
+          sed -Ei "s/(compileSdkVersion|targetSdkVersion)([[:space:]]*=[[:space:]]*)[0-9]+/\1\234/" android/variables.gradle
+          grep -Eq "^[[:space:]]*compileSdkVersion[[:space:]]*=[[:space:]]*34([[:space:]]|$)" android/variables.gradle
+          grep -Eq "^[[:space:]]*targetSdkVersion[[:space:]]*=[[:space:]]*34([[:space:]]|$)" android/variables.gradle
 
       - name: Apply optional icon and splash screen
         run: |
